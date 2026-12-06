@@ -2,7 +2,7 @@
 
 # SCP:SL Roleplay Chat (`ME` / `DO` / `OOC`)
 
-[![Build and Test](https://github.com/Hydr0xyTR/SCP-SL-Roleplay-Chat/actions/workflows/ci.yml/badge.svg)](https://github.com/Hydr0xyTR/SCP-SL-Roleplay-Chat/actions/workflows/ci.yml)
+[![Build and Test](https://github.com/Hydr0xyTR/SCP-SL-ME-DO-OOC-Plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/Hydr0xyTR/SCP-SL-ME-DO-OOC-Plugin/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![EXILED](https://img.shields.io/badge/EXILED-9.15.2-orange.svg)](https://github.com/ExMod-Team/EXILED)
 [![LabAPI](https://img.shields.io/badge/LabAPI-1.1.7.0-lightgrey.svg)](https://github.com/northwood-studios/LabAPI)
@@ -72,7 +72,7 @@ Commands are case-insensitive (`.me`, `.ME`, `.Me`, `.do`, `.DO`, `.ooc`, `.OOC`
 
 ## Installation
 
-1. Download `RoleplayChat.dll` (or `SCP-SL-Roleplay-Chat-v1.0.0.zip`) from the [GitHub Releases](https://github.com/Hydr0xyTR/SCP-SL-Roleplay-Chat/releases) page.
+1. Download `RoleplayChat.dll` (or `SCP-SL-Roleplay-Chat-v1.0.0.zip`) from the [GitHub Releases](https://github.com/Hydr0xyTR/SCP-SL-ME-DO-OOC-Plugin/releases) page.
 2. Place `RoleplayChat.dll` into your server's EXILED plugins directory:
    - **Windows**: `%AppData%\EXILED\Plugins\RoleplayChat.dll`
    - **Linux**: `~/.config/EXILED/Plugins/RoleplayChat.dll`

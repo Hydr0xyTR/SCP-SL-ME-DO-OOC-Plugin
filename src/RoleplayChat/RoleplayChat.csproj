@@ -16,7 +16,7 @@
     <Product>SCP:SL Roleplay Chat</Product>
     <Description>EXILED plugin providing .me, .do, and .ooc roleplay chat messages on a clean bottom-left HUD with strict spectator isolation.</Description>
     <Copyright>Copyright (c) 2026 Hydr0xy</Copyright>
-    <RepositoryUrl>https://github.com/Hydr0xyTR/SCP-SL-Roleplay-Chat</RepositoryUrl>
+    <RepositoryUrl>https://github.com/Hydr0xyTR/SCP-SL-ME-DO-OOC-Plugin</RepositoryUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
 

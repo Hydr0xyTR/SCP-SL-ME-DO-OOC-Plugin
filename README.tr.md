@@ -2,7 +2,7 @@
 
 # SCP:SL Roleplay Chat (`ME` / `DO` / `OOC`)
 
-[![Build and Test](https://github.com/Hydr0xyTR/SCP-SL-Roleplay-Chat/actions/workflows/ci.yml/badge.svg)](https://github.com/Hydr0xyTR/SCP-SL-Roleplay-Chat/actions/workflows/ci.yml)
+[![Build and Test](https://github.com/Hydr0xyTR/SCP-SL-ME-DO-OOC-Plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/Hydr0xyTR/SCP-SL-ME-DO-OOC-Plugin/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![EXILED](https://img.shields.io/badge/EXILED-9.15.2-orange.svg)](https://github.com/ExMod-Team/EXILED)
 [![LabAPI](https://img.shields.io/badge/LabAPI-1.1.7.0-lightgrey.svg)](https://github.com/northwood-studios/LabAPI)
@@ -72,7 +72,7 @@ Komutlar büyük/küçük harf duyarsızdır (`.me`, `.ME`, `.Me`, `.do`, `.DO`,
 
 ## Sunucuya Kurulum
 
-1. [GitHub Releases](https://github.com/Hydr0xyTR/SCP-SL-Roleplay-Chat/releases) sayfasından `RoleplayChat.dll` (veya `SCP-SL-Roleplay-Chat-v1.0.0.zip`) dosyasını indirin.
+1. [GitHub Releases](https://github.com/Hydr0xyTR/SCP-SL-ME-DO-OOC-Plugin/releases) sayfasından `RoleplayChat.dll` (veya `SCP-SL-Roleplay-Chat-v1.0.0.zip`) dosyasını indirin.
 2. `RoleplayChat.dll` dosyasını EXILED eklentiler klasörüne kopyalayın:
    - **Windows**: `%AppData%\EXILED\Plugins\RoleplayChat.dll`
    - **Linux**: `~/.config/EXILED/Plugins/RoleplayChat.dll`
