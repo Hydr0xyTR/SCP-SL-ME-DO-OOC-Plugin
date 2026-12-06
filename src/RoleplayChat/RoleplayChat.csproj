@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>RoleplayChat</AssemblyName>
+    <RootNamespace>RoleplayChat</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Deterministic>true</Deterministic>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <Version>1.0.0</Version>
+    <Authors>Hydr0xy</Authors>
+    <Company>Hydr0xy</Company>
+    <Product>SCP:SL Roleplay Chat</Product>
+    <Description>EXILED plugin providing .me, .do, and .ooc roleplay chat messages on a clean bottom-left HUD with strict spectator isolation.</Description>
+    <Copyright>Copyright (c) 2026 Hydr0xy</Copyright>
+    <RepositoryUrl>https://github.com/Hydr0xyTR/SCP-SL-Roleplay-Chat</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <SlReferencesDir Condition="'$(SlReferencesDir)' == '' and '$(EXILED_REFERENCES)' != ''">$(EXILED_REFERENCES)</SlReferencesDir>
+    <SlReferencesDir Condition="'$(SlReferencesDir)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\.references\UnityEngine.CoreModule.dll')">$(MSBuildThisFileDirectory)..\..\.references</SlReferencesDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ExMod.Exiled" Version="9.15.2" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp-firstpass" Condition="Exists('$(SlReferencesDir)\Assembly-CSharp-firstpass.dll')">
+      <HintPath>$(SlReferencesDir)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule" Condition="Exists('$(SlReferencesDir)\UnityEngine.CoreModule.dll')">
+      <HintPath>$(SlReferencesDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule" Condition="Exists('$(SlReferencesDir)\UnityEngine.PhysicsModule.dll')">
+      <HintPath>$(SlReferencesDir)\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mirror" Condition="Exists('$(SlReferencesDir)\Mirror.dll')">
+      <HintPath>$(SlReferencesDir)\Mirror.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

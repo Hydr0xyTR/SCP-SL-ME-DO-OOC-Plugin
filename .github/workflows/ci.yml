@@ -1,0 +1,102 @@
+name: Build and Test
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Download SCP:SL reference assemblies
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path ".references" | Out-Null
+          Invoke-WebRequest -Uri "https://Exmod-team.github.io/SL-References/Master.zip" -OutFile ".references/Master.zip" -UseBasicParsing
+          Expand-Archive -Path ".references/Master.zip" -DestinationPath ".references" -Force
+          Remove-Item ".references/Master.zip" -Force
+
+      - name: Restore NuGet packages
+        run: dotnet restore RoleplayChat.sln
+
+      - name: Build Release
+        env:
+          EXILED_REFERENCES: ${{ github.workspace }}\.references
+        run: dotnet build RoleplayChat.sln -c Release --no-restore
+
+      - name: Run Unit Tests
+        env:
+          EXILED_REFERENCES: ${{ github.workspace }}\.references
+        run: dotnet test RoleplayChat.sln -c Release --no-build --verbosity normal
+
+      - name: Package release bundle
+        shell: pwsh
+        run: |
+          $dist = Join-Path $PWD "dist"
+          $bundle = Join-Path $dist "bundle"
+          New-Item -ItemType Directory -Force -Path $bundle | Out-Null
+          Copy-Item "src/RoleplayChat/bin/Release/RoleplayChat.dll" $dist -Force
+          Copy-Item "src/RoleplayChat/bin/Release/RoleplayChat.dll" $bundle -Force
+          Copy-Item "config/default-config.yml" $bundle -Force
+          Copy-Item "README.md" $bundle -Force
+          Copy-Item "README.tr.md" $bundle -Force
+          Copy-Item "CHANGELOG.md" $bundle -Force
+          Copy-Item "LICENSE" $bundle -Force
+          $tag = if ($env:GITHUB_REF_NAME -and $env:GITHUB_REF_NAME.StartsWith("v")) { $env:GITHUB_REF_NAME } else { "v1.0.0" }
+          Compress-Archive -Path "$bundle\*" -DestinationPath "$dist\SCP-SL-Roleplay-Chat-$tag.zip" -Force
+          Remove-Item $bundle -Recurse -Force
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoleplayChat-Release
+          path: |
+            dist/RoleplayChat.dll
+            dist/SCP-SL-Roleplay-Chat-*.zip
+            config/default-config.yml
+
+      - name: Check if release already exists for tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        id: check_release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            "exists=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          } else {
+            "exists=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          }
+
+      - name: Publish GitHub Release on version tag
+        if: startsWith(github.ref, 'refs/tags/v') && steps.check_release.outputs.exists == 'false'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/RoleplayChat.dll
+            dist/SCP-SL-Roleplay-Chat-*.zip
+            config/default-config.yml
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

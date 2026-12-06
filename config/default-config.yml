@@ -1,0 +1,57 @@
+roleplay_chat:
+  # Whether the Roleplay Chat plugin is enabled.
+  is_enabled: true
+  # Whether verbose debug logging is enabled.
+  debug: false
+  # Duration (in seconds) that each roleplay message stays visible on the HUD (default: 5).
+  message_duration: 5
+  # Maximum number of concurrent roleplay messages displayed on the HUD (oldest at top, newest at bottom).
+  max_messages: 6
+  # Horizontal coordinate offset for the bottom-left HUD. Negative values move further toward the left edge.
+  hud_x: 0
+  # Vertical coordinate anchor (bottom-most line) for the HUD. Higher values move closer to the bottom edge.
+  hud_y: 860
+  # Font size of roleplay messages displayed on the HUD (default: 22).
+  font_size: 22
+  # Extra vertical spacing between lines in the roleplay HUD (default: 8).
+  line_spacing: 8
+  # Maximum character length allowed per message before truncation.
+  max_message_length: 160
+  # Maximum characters per visual HUD line before wrapping to a new line to avoid overlap.
+  max_chars_per_line: 52
+  # Hex color code for the player name in HUD messages (default: #E9C46A gold).
+  player_name_color: '#E9C46A'
+  # Hex color code for the ME tag (default: #56B4E9 light blue).
+  me_tag_color: '#56B4E9'
+  # Hex color code for the DO tag (default: #B39DDB lavender purple).
+  do_tag_color: '#B39DDB'
+  # Hex color code for the OOC tag (default: #C96B72 muted red).
+  ooc_tag_color: '#C96B72'
+  # Hex color code for the roleplay message text (default: #F1F3F5 off-white).
+  message_color: '#F1F3F5'
+  # Whether the ME, DO, and OOC tags should be rendered in bold.
+  bold_tags: true
+  # Enable or disable the .me command.
+  enable_me: true
+  # Enable or disable the .do command.
+  enable_do: true
+  # Enable or disable the .ooc command.
+  enable_ooc: true
+  # Whether ME messages are visible on the HUD.
+  show_me_messages: true
+  # Whether DO messages are visible on the HUD.
+  show_do_messages: true
+  # Whether OOC messages are visible on the HUD.
+  show_ooc_messages: true
+  # Remove a player's previously sent HUD messages when they become a Spectator mid-round (their own HUD is always cleared immediately).
+  clear_player_messages_on_spectator: true
+  # Maximum radius in meters for .me messages (0 = server-wide to all active non-spectator players).
+  me_range: 0
+  # Maximum radius in meters for .do messages (0 = server-wide to all active non-spectator players).
+  do_range: 0
+  # Maximum radius in meters for .ooc messages (0 = server-wide to all active non-spectator players).
+  ooc_range: 0
+  # Shared cooldown in seconds across .me, .do, and .ooc commands per player (0 = disabled, default: 3).
+  command_cooldown_seconds: 3
+  # HUD rendering backend: Auto (uses HintServiceMeow when installed, otherwise NativeHint), HintServiceMeow, or NativeHint.
+  hud_backend: Auto

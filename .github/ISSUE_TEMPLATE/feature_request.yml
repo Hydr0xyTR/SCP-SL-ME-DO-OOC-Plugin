@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest a new feature or configuration option for SCP-SL-Roleplay-Chat
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: What server or roleplay problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how you envision this feature or config option working.
+    validations:
+      required: true

@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <SlReferencesDir Condition="'$(SlReferencesDir)' == '' and '$(EXILED_REFERENCES)' != ''">$(EXILED_REFERENCES)</SlReferencesDir>
+    <SlReferencesDir Condition="'$(SlReferencesDir)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\.references\UnityEngine.CoreModule.dll')">$(MSBuildThisFileDirectory)..\..\.references</SlReferencesDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ExMod.Exiled" Version="9.15.2" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp-firstpass" Condition="Exists('$(SlReferencesDir)\Assembly-CSharp-firstpass.dll')">
+      <HintPath>$(SlReferencesDir)\Assembly-CSharp-firstpass.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule" Condition="Exists('$(SlReferencesDir)\UnityEngine.CoreModule.dll')">
+      <HintPath>$(SlReferencesDir)\UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule" Condition="Exists('$(SlReferencesDir)\UnityEngine.PhysicsModule.dll')">
+      <HintPath>$(SlReferencesDir)\UnityEngine.PhysicsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="Mirror" Condition="Exists('$(SlReferencesDir)\Mirror.dll')">
+      <HintPath>$(SlReferencesDir)\Mirror.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\RoleplayChat\RoleplayChat.csproj" />
+  </ItemGroup>
+
+  <Target Name="AliasAssemblyCSharpForTests" AfterTargets="Build">
+    <Copy SourceFiles="$(OutputPath)Assembly-CSharp-Publicized.dll"
+          DestinationFiles="$(OutputPath)Assembly-CSharp.dll"
+          Condition="Exists('$(OutputPath)Assembly-CSharp-Publicized.dll')"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

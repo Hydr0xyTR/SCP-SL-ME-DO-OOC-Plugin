@@ -1,0 +1,62 @@
+name: Bug Report
+description: Report a bug or compatibility issue in SCP-SL-Roleplay-Chat
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue! Please fill in the environment details below so we can reproduce and fix it quickly.
+  - type: input
+    id: scpsl_version
+    attributes:
+      label: SCP:SL Version
+      placeholder: "e.g. 14.2.8"
+    validations:
+      required: true
+  - type: input
+    id: exiled_version
+    attributes:
+      label: EXILED Version
+      placeholder: "e.g. 9.15.2"
+    validations:
+      required: true
+  - type: input
+    id: labapi_version
+    attributes:
+      label: LabAPI Version
+      placeholder: "e.g. 1.1.7.0"
+    validations:
+      required: false
+  - type: dropdown
+    id: hud_backend
+    attributes:
+      label: HintServiceMeow Installed?
+      options:
+        - Yes (HintServiceMeow)
+        - No (NativeHint fallback)
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Join as Class-D
+        2. Run .me test
+        3. Switch to Spectator
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Server Logs / Config (optional)
+      render: yaml
